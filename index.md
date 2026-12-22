@@ -1,7 +1,7 @@
 
 > - Curiosity killed the cat, But satisfaction brought it back. 
 
-> - Through out Heaven and Earth, I alone, am the Honoured One.
+> - Throughout Heaven and Earth, I alone, am the Honoured One.
 
 > - A ship is safe in the harbour, but that's not what it's made for.
  
@@ -268,4 +268,32 @@
 
 >- In chess, as in life, your next move matters more than your last mistake.
 
->- 
+>- Before you save anyone else, I want you to save yourself.
+
+>- Nobody has ever measured, not even poets, how much the heart can hold.
+
+>- Of all the ways to lose a person, death is the kindest.
+
+>- If you truly want to be respected by people you love, you must prove to them that you can survive without them.
+
+>- If I have learned anything in this long life of mine, it is this: in love we find out who we want to be, in war we find out who we are.
+
+>- A person who admits a mistake and corrects it shows greater moral strength than one who hides wrongdoing behind pride.
+
+>- Evil wants to destroy good while good wants to destroy evil; destruction is everywhere yet both believe they are the savior.
+
+>- Ships don't sink because of the water around them, Ships sink because of the water that gets in them.
+
+>- You are afraid to die. But tell me, are you alive now?
+
+>- I must die but must I die crying?
+
+>- Be like the rock that the waves keep breaking against; it stands firm, and the water around it grows calm.
+
+>- Fate leads the willing and drags the unwilling.
+
+>- They threw me to the pack of wolves and I came back with a fur coat.
+
+>- When you're good at handling pressure, people forget you're under it too.
+
+>- Even drugs couldn't replace what those eyes did to me.
