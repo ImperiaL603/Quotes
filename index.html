@@ -22,7 +22,7 @@
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
         </button>
         <div id="backdrop" hidden></div>
-        <div id="themes" role="group" aria-label="Themes" hidden></div>
+        <div id="themes" class="pop" role="group" aria-label="Themes"></div>
       </div>
     </header>
 
@@ -37,6 +37,23 @@
     <button id="all" hidden>See all quotes</button>
     <noscript>This page needs JavaScript. <a href="index.md">Read the quotes as plain text</a>.</noscript>
   </main>
+
+  <div id="find">
+    <div id="links-backdrop" hidden></div>
+    <div id="links" class="pop" role="group" aria-label="My links">
+      <!-- YOUR LINKS: change the three href values below -->
+      <a href="https://github.com/imperial603" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>GitHub
+      </a>
+      <a href="https://www.instagram.com/imperial603" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Instagram
+      </a>
+      <a href="mailto:imperial9245@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Gmail
+      </a>
+    </div>
+    <button id="find-button" aria-expanded="false">Find me here</button>
+  </div>
 
   <script src="app.js"></script>
 </body>

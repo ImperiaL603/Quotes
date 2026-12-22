@@ -160,8 +160,16 @@ function buildPicker() {
 }
 
 function openPicker(open) {
-  $('themes').hidden = $('backdrop').hidden = !open;
+  $('themes').classList.toggle('open', open);
+  $('backdrop').hidden = !open;
   $('palette').setAttribute('aria-expanded', String(open));
+}
+
+// ---- "Find me here" panel ----
+function openLinks(open) {
+  $('links').classList.toggle('open', open);
+  $('links-backdrop').hidden = !open;
+  $('find-button').setAttribute('aria-expanded', String(open));
 }
 
 // ---- Liquid background ----
@@ -262,9 +270,11 @@ function startLiquid(canvas, getColors) {
 }
 
 // ---- Start ----
-$('palette').addEventListener('click', () => openPicker($('themes').hidden));
+$('palette').addEventListener('click', () => { openLinks(false); openPicker(!$('themes').classList.contains('open')); });
+$('find-button').addEventListener('click', () => { openPicker(false); openLinks(!$('links').classList.contains('open')); });
+$('links-backdrop').addEventListener('click', () => openLinks(false));
 $('backdrop').addEventListener('click', () => openPicker(false));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openPicker(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { openPicker(false); openLinks(false); } });
 $('mode').addEventListener('click', () => {
   if (!themes) return;
   save('quotes-mode', dark ? 'light' : 'dark');

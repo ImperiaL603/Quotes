@@ -10,7 +10,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
-  margin: 0; min-height: 100vh; padding: 32px 24px; color: var(--text);
+  margin: 0; min-height: 100vh; padding: 32px 24px 96px; color: var(--text);
   font-family: Inter, system-ui, sans-serif;
   background: radial-gradient(circle at 15% 65%, color-mix(in srgb, var(--flow1) 35%, transparent), transparent 40%),
               radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--flow2) 30%, transparent), transparent 40%),
@@ -50,6 +50,20 @@ h1 { margin: 0; align-self: stretch; min-height: 1.22em; font-family: Fraunces, 
 #list { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(260px, 30%), 1fr)); gap: 16px; }
 .card { min-width: 0; padding: 28px; font-family: Fraunces, Georgia, serif; font-size: 21px; line-height: 1.45; overflow-wrap: anywhere; background: var(--glass); border: 1px solid var(--edge); border-radius: 20px; box-shadow: 0 8px 24px rgba(20,16,50,.1); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 #all { align-self: center; min-height: 48px; padding: 0 28px; border: 0; border-radius: 35px; background: var(--text); color: var(--background); font-weight: 500; }
+
+/* Panels grow out of their button while sharpening from a blur */
+.pop { visibility: hidden; opacity: 0; filter: blur(12px); transform: scale(.2); transition: opacity .35s ease, filter .35s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility .35s; }
+.pop.open { visibility: visible; opacity: 1; filter: blur(0); transform: scale(1); }
+#themes { transform-origin: calc(100% - 78px) -34px; }
+@media (prefers-reduced-motion: reduce) { .pop { transition: none; } }
+
+/* "Find me here" button and links panel */
+#links-backdrop { position: fixed; inset: 0; z-index: 8; }
+#links { position: fixed; right: 24px; bottom: 72px; z-index: 10; width: 200px; padding: 8px; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 16px 40px rgba(0,0,0,.25); transform-origin: calc(100% - 60px) calc(100% + 26px); }
+#links a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 12px; color: var(--text); text-decoration: none; }
+#links a:hover { background: var(--background); }
+#links svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#find-button { position: fixed; right: 24px; bottom: 20px; z-index: 9; min-height: 40px; padding: 0 16px; border-radius: 35px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; }
 
 /* Circular reveal with a blurred edge */
 @property --r { syntax: '<length>'; inherits: false; initial-value: 0px; }
