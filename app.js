@@ -9,7 +9,9 @@ const save = (key, value) => { try { localStorage.setItem(key, value); } catch (
 
 let themes = null;
 let quotes = [];
-let order = [];
+let order = [];    // shuffled positions: the first is the top quote at load
+let featured = 0;  // quote shown in the top card
+let picks = [];    // quotes shown in the six cards
 let showAll = false;
 let busy = false;
 let liquid = null;
@@ -43,7 +45,6 @@ function shuffled() {
     const j = Math.floor(Math.random() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
-  if (a.length > 1 && a[0] === order[0]) a.push(a.shift());
   return a;
 }
 
@@ -57,9 +58,21 @@ function fill(element, text) {
   }));
 }
 
+function renderTop() {
+  fill($('quote'), quotes[featured]);
+}
+
+// A different quote for the top card, avoiding the ones already in the cards
+function nextTop() {
+  const others = shuffled().filter((i) => i !== featured);
+  const hidden = showAll ? [] : others.filter((i) => !picks.includes(i));
+  const pool = hidden.length ? hidden : others;
+  return pool.length ? pool[0] : featured;
+}
+
 function render() {
-  fill($('quote'), quotes[order[0]]);
-  const shown = showAll ? quotes : order.slice(1, 7).map((i) => quotes[i]);
+  renderTop();
+  const shown = showAll ? quotes : picks.map((i) => quotes[i]);
   $('list').replaceChildren(...shown.map((text) => {
     const card = document.createElement('div');
     card.className = 'card';
@@ -75,11 +88,11 @@ function render() {
 }
 
 // ---- Word blur ----
-function animateWords(show) {
+function animateWords(show, selector = '[data-swap]') {
   const clear = { opacity: 1, filter: 'blur(0px)' };
   const soft = { opacity: 0, filter: 'blur(12px)' };
   const runs = [];
-  document.querySelectorAll('[data-swap]').forEach((box) => {
+  document.querySelectorAll(selector).forEach((box) => {
     box.querySelectorAll('[data-word]').forEach((word, i) => {
       word.getAnimations().forEach((a) => a.cancel());
       // Delays are capped so long quotes do not take forever
@@ -95,10 +108,10 @@ async function shuffle() {
   if (busy) return;
   busy = true;
   try {
-    if (!still.matches) await animateWords(false);
-    order = shuffled();
-    render();
-    if (!still.matches) await animateWords(true);
+    if (!still.matches) await animateWords(false, '#quote');
+    featured = nextTop();
+    renderTop();
+    if (!still.matches) await animateWords(true, '#quote');
   } finally {
     busy = false;
   }
@@ -167,9 +180,13 @@ function openPicker(open) {
 
 // ---- "Find me here" panel ----
 function openLinks(open) {
+  const wasOpen = $('links').classList.contains('open');
   $('links').classList.toggle('open', open);
   $('links-backdrop').hidden = !open;
   $('find-button').setAttribute('aria-expanded', String(open));
+  // Keyboard focus follows the panel in and back out
+  if (open) $('links').querySelector('a').focus({ preventScroll: true });
+  else if (wasOpen) $('find-button').focus({ preventScroll: true });
 }
 
 // ---- Liquid background ----
@@ -270,7 +287,7 @@ function startLiquid(canvas, getColors) {
 }
 
 // ---- Start ----
-$('palette').addEventListener('click', () => { openLinks(false); openPicker(!$('themes').classList.contains('open')); });
+$('palette').addEventListener('click', () => { openLinks(false); $('palette').focus({ preventScroll: true }); openPicker(!$('themes').classList.contains('open')); });
 $('find-button').addEventListener('click', () => { openPicker(false); openLinks(!$('links').classList.contains('open')); });
 $('links-backdrop').addEventListener('click', () => openLinks(false));
 $('backdrop').addEventListener('click', () => openPicker(false));
@@ -320,6 +337,8 @@ get('index.md').then((r) => r.text()).then((markdown) => {
   quotes = parsed.quotes;
   if (!quotes.length) { $('quote').textContent = 'No quotes yet.'; return; }
   order = shuffled();
+  featured = order[0];
+  picks = order.slice(1, 7);
   render();
   if (!still.matches) animateWords(true).catch(() => {});
 }).catch((error) => { console.error(error); $('quote').textContent = 'The quotes could not be loaded.'; });

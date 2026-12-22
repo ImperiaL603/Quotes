@@ -22,7 +22,8 @@ main { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column;
 button { font: inherit; cursor: pointer; }
 
 header { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-#title { font-size: 20px; font-weight: 700; }
+/* The backing keeps the title readable over the moving background */
+#title { margin: 0; min-width: 0; padding: 8px 16px; font-size: 20px; line-height: 1.4; font-weight: 700; overflow-wrap: anywhere; border-radius: 22px; background: color-mix(in srgb, var(--surface) 80%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .controls { position: relative; display: flex; gap: 12px; }
 .round { position: relative; z-index: 2; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
 .round svg { position: absolute; top: 11px; left: 11px; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .6s, filter .6s, transform .6s; }
@@ -37,7 +38,7 @@ header { position: relative; z-index: 5; display: flex; justify-content: space-b
 #themes .chip { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); }
 
 #hero { position: relative; margin-bottom: 24px; padding: 56px 40px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 56px; background: var(--surface); border: 2px solid var(--border); border-radius: 24px; box-shadow: var(--glow); }
-h1 { margin: 0; align-self: stretch; min-height: 1.22em; font-family: Fraunces, Georgia, serif; font-size: clamp(30px, 6vw, 46px); line-height: 1.22; font-weight: 500; overflow-wrap: anywhere; }
+#quote { margin: 0; align-self: stretch; min-height: 1.22em; font-family: Fraunces, Georgia, serif; font-size: clamp(30px, 6vw, 46px); line-height: 1.22; font-weight: 500; overflow-wrap: anywhere; }
 [data-word] { display: inline-block; white-space: pre-wrap; max-width: 100%; }
 #shuffle { height: 40px; padding: 0 14px; border-radius: 35px; border: 1px solid var(--border); background: transparent; color: var(--textMuted); font-size: 14px; }
 
@@ -55,7 +56,9 @@ h1 { margin: 0; align-self: stretch; min-height: 1.22em; font-family: Fraunces, 
 .pop { visibility: hidden; opacity: 0; filter: blur(12px); transform: scale(.2); transition: opacity .35s ease, filter .35s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility .35s; }
 .pop.open { visibility: visible; opacity: 1; filter: blur(0); transform: scale(1); }
 #themes { transform-origin: calc(100% - 78px) -34px; }
-@media (prefers-reduced-motion: reduce) { .pop { transition: none; } }
+/* Visible at once when opening, so keyboard focus can move inside */
+.pop.open { transition: opacity .35s ease, filter .35s ease, transform .45s cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: reduce) { .pop, .pop.open { transition: none; } }
 
 /* "Find me here" button and links panel */
 #links-backdrop { position: fixed; inset: 0; z-index: 8; }
@@ -64,6 +67,15 @@ h1 { margin: 0; align-self: stretch; min-height: 1.22em; font-family: Fraunces, 
 #links a:hover { background: var(--background); }
 #links svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #find-button { position: fixed; right: 24px; bottom: 20px; z-index: 9; min-height: 40px; padding: 0 16px; border-radius: 35px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; }
+
+/* Phones: the button sits at the end of the page instead of covering the quotes */
+@media (max-width: 640px) {
+  body { padding-bottom: 32px; }
+  #hero { padding: 40px 24px 24px; }
+  #find { position: relative; display: flex; justify-content: center; margin-top: 32px; }
+  #find-button { position: relative; right: auto; bottom: auto; }
+  #links { position: absolute; right: auto; left: calc(50% - 100px); bottom: calc(100% + 12px); transform-origin: 50% calc(100% + 32px); }
+}
 
 /* Circular reveal with a blurred edge */
 @property --r { syntax: '<length>'; inherits: false; initial-value: 0px; }
