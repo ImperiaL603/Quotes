@@ -1,3 +1,8 @@
 *
 !index.md
 !.gitignore
+!index.html
+!style.css
+!app.js
+!colors.json
+!.nojekyll
