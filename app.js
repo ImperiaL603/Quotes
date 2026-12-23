@@ -136,6 +136,8 @@ function renderList(animate) {
   $('more').hidden = !full || found.length <= limit;
   $('all').hidden = full || quotes.length <= 7;
   $('fewer').hidden = !showAll;
+  // The closing line belongs after the last quote of the full list, nowhere else
+  $('ending').hidden = !(showAll && !searching && limit >= quotes.length);
   $('count').textContent = !full ? ''
     : !found.length ? 'No quotes match'
     : searching ? found.length + ' of ' + quotes.length + ' quotes'
@@ -150,7 +152,6 @@ function render() {
   $('tools').hidden = quotes.length <= 7;
   $('all').textContent = 'See all ' + quotes.length + ' quotes';
   $('ending').textContent = quotes.length + ' quotes, and still collecting.';
-  $('ending').hidden = false;
   $('hint').hidden = quotes.length < 2;
 }
 
