@@ -297,3 +297,57 @@
 >- When you're good at handling pressure, people forget you're under it too.
 
 >- Even drugs couldn't replace what those eyes did to me.
+
+>- Diplomacy is the art of telling people to go to hell in such a way that they ask for directions.
+
+>- In order to fall asleep you must first pretend to be asleep.
+
+>- Nothing kills the human soul like being in the wrong place with the wrong people.
+
+>- The price of loving someone very much is never loving anyone again.
+
+>- Two intelligent people cannot fall in love; true love needs one idiot.
+
+>- Loving someone means giving them power to destroy you and trusting they won't.
+
+>- Look at you, comforting others with the words you wish someone had said to you.
+
+>- I am victim of my own conscience constantly feeling guilty for things I have not done.
+
+>- The rust comes from the blade itself.
+
+>- A child educated only at school is an uneducated child.
+
+>- A beautiful person is not always good, but a good person is always beautiful.
+
+>- A year from now you may wish you had started today.
+
+>- We are prisoners of what we remember and slaves of what we forget.
+
+>- If you are so sure, burn the ships.
+
+>- Nothing can be gained without losing, even heaven demands death.
+
+>- In the battle of ego, the loser always wins.
+
+>- They insulted me in seventy lines and only the spelling mistakes bothered me.
+
+>- The world is not against you. It is also not for you. It was never thinking about you.
+
+>- My eyes can't see her go. So my tears came to blur my vision.
+
+>- If it comes let it. If it goes let it.
+
+>- There is one rule, above all others, for being a man. Whatever comes, face it on your feet.
+
+>- Everything we hear is an opinion, not a fact. Everything we see is a perspective, not the truth.
+
+>- You're supposed to lose it all and get it back. It's called Prestige.
+
+>- The quality of life is often the quality of your perspective.
+
+>- Just because I carry it well doesn't mean it's not heavy.
+
+>- If you can't be happy with a coffee, you won't be happy with a yacht.
+
+>- 
