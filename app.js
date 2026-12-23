@@ -128,6 +128,7 @@ function renderList(animate) {
   const found = full ? matches() : picks.map((i) => quotes[i]);
   const shown = full ? found.slice(0, limit) : found;
   $('list').replaceChildren(...shown.map(makeCard));
+  updateProgress();  // measured before the cards start moving
   if (animate) riseIn([...$('list').children], before);
   $('list').classList.toggle('searching', searching);
   document.querySelector('main').classList.toggle('full', full);
@@ -175,6 +176,24 @@ function loadMore() {
   // Keyboard users carry on from the first new card
   const card = $('list').children[first];
   if (card) { card.tabIndex = -1; card.focus({ preventScroll: true }); }
+}
+
+// ---- Position in the full list ----
+// Counts the cards down to the bottom of the window, against every quote
+// (not only the ones loaded), so "Load more" never moves the line backwards
+function updateProgress() {
+  const bar = $('progress');
+  const visible = showAll && $('search').value.trim() === '';
+  bar.hidden = !visible;
+  if (!visible) return;
+  let reached = 0;
+  for (const card of $('list').children) {
+    const box = card.getBoundingClientRect();
+    reached += Math.max(0, Math.min(1, (window.innerHeight - box.top) / box.height));
+  }
+  bar.firstElementChild.style.transform = 'scaleX(' + reached / quotes.length + ')';
+  bar.setAttribute('aria-valuemax', quotes.length);
+  bar.setAttribute('aria-valuenow', Math.round(reached));
 }
 
 // ---- Cards appear as you scroll to them ----
@@ -473,6 +492,8 @@ $('hint').addEventListener('click', () => {
 // The scroll hint has done its job once the visitor starts scrolling
 const fadeHint = () => $('hint').classList.toggle('gone', window.scrollY > 20);
 window.addEventListener('scroll', fadeHint, { passive: true });
+window.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
 fadeHint();
 $('search').addEventListener('input', () => {
   glide(() => {

@@ -157,7 +157,7 @@
 
 >- Don't get lost in what doesn't exist.
 
->- Why breathe is you know you're gonna die.
+>- Why breathe when you know you're gonna die.
 
 >- The only intelligent tactical response to life's horror is to laugh indefinitely at it.
 
