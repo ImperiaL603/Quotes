@@ -96,12 +96,39 @@ function makeCard(text) {
   return card;
 }
 
-function renderList() {
+// Cards that were not on screen a moment ago rise into place, one after another
+function riseIn(cards, before) {
+  if (still.matches) return;
+  cards.filter((card) => !before.has(card.textContent)).slice(0, 12).forEach((card, i) => {
+    card.animate(
+      [{ opacity: 0, filter: 'blur(10px)', transform: 'translateY(24px)' }, { opacity: 1, filter: 'blur(0px)', transform: 'none' }],
+      { duration: 550, delay: 120 + i * 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }
+    );
+  });
+}
+
+// Runs a layout change, then glides the top of the page from where it was
+function glide(change) {
+  const parts = [document.querySelector('header'), $('hero'), $('tools')];
+  const from = parts.map((part) => part.getBoundingClientRect().top);
+  parts.forEach((part) => part.getAnimations().forEach((a) => a.cancel()));
+  change();
+  if (still.matches) return;
+  parts.forEach((part, i) => {
+    let dy = from[i] - part.getBoundingClientRect().top;
+    dy = Math.max(-innerHeight, Math.min(innerHeight, dy));
+    if (dy) part.animate([{ translate: '0 ' + dy + 'px' }, { translate: '0 0' }], { duration: 600, easing: 'cubic-bezier(.22,1,.36,1)' });
+  });
+}
+
+function renderList(animate) {
+  const before = new Set([...$('list').children].map((card) => card.textContent));
   const searching = $('search').value.trim() !== '';
   const full = showAll || searching;  // typing searches everything, expanded or not
   const found = full ? matches() : picks.map((i) => quotes[i]);
   const shown = full ? found.slice(0, limit) : found;
   $('list').replaceChildren(...shown.map(makeCard));
+  if (animate) riseIn([...$('list').children], before);
   $('list').classList.toggle('searching', searching);
   document.querySelector('main').classList.toggle('full', full);
   $('tools').classList.toggle('active', full);
@@ -144,7 +171,7 @@ function expand(open) {
 function loadMore() {
   const first = limit;
   limit += BATCH;
-  renderList();
+  renderList(true);
   // Keyboard users carry on from the first new card
   const card = $('list').children[first];
   if (card) { card.tabIndex = -1; card.focus({ preventScroll: true }); }
@@ -444,14 +471,15 @@ $('hint').addEventListener('click', () => {
   $('list').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
 });
 $('search').addEventListener('input', () => {
-  const was = $('list').classList.contains('searching');
-  limit = BATCH;
-  renderList();
-  // Bring the box to the top so results are not hidden behind a phone keyboard
-  const now = $('list').classList.contains('searching');
-  if (!was && now) $('tools').scrollIntoView({ block: 'start' });
-  // Clearing the box goes back to the first screen
-  if (was && !now && !showAll) window.scrollTo(0, 0);
+  glide(() => {
+    const was = $('list').classList.contains('searching');
+    limit = BATCH;
+    renderList(true);
+    const now = $('list').classList.contains('searching');
+    if (!was && now) $('tools').scrollIntoView({ block: 'start' });
+    // Clearing the box goes back to the first screen
+    if (was && !now && !showAll) window.scrollTo(0, 0);
+  });
 });
 $('hero').addEventListener('pointermove', spotlight);
 $('hero').addEventListener('pointerdown', spotlight);
