@@ -83,6 +83,7 @@ function render() {
     return card;
   }));
   $('shuffle').hidden = quotes.length < 2;
+  $('copy').hidden = false;
   $('all').hidden = quotes.length <= 7;
   $('all').textContent = showAll ? 'Show fewer' : 'See all quotes';
 }
@@ -117,17 +118,59 @@ async function shuffle() {
   }
 }
 
+// ---- Copy ----
+let copyTimer;
+
+// Older browsers, and pages not on https, have no clipboard API
+function copyOldWay(text) {
+  const box = document.createElement('textarea');
+  box.value = text;
+  box.style.position = 'fixed';
+  box.style.opacity = '0';
+  document.body.append(box);
+  box.select();
+  const done = document.execCommand('copy');
+  box.remove();
+  $('copy').focus({ preventScroll: true });
+  return done;
+}
+
+async function copyQuote() {
+  const text = quotes[featured];
+  let done = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    done = true;
+  } catch (e) {
+    done = copyOldWay(text);
+  }
+  const message = done ? 'Copied' : 'Copy failed';
+  $('copy').textContent = $('copied').textContent = message;
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { $('copy').textContent = 'Copy'; $('copied').textContent = ''; }, 1600);
+}
+
 // ---- Themes ----
 const alpha = (hex, a) => 'rgba(' + [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(',') + ',' + a + ')';
 const label = (name) => name.replace(/([A-Z0-9]+)/g, ' $1').replace(/^./, (c) => c.toUpperCase());
 const current = () => themes[theme][dark ? 'dark' : 'light'];
 
+// Every colour variable for one theme in one mode
+function lookFor(mode) {
+  const c = themes[theme][mode];
+  const vars = {};
+  for (const [key, value] of Object.entries(c)) vars['--' + key] = value;
+  vars['--glass'] = alpha(c.surface, 0.55);
+  vars['--edge'] = mode === 'dark' ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.9)';
+  vars['--glow'] = '0 0 24px ' + alpha(c.accent, mode === 'dark' ? 0.45 : 0.3) + ', 0 32px 48px -16px ' + alpha(c.accent, 0.55);
+  return vars;
+}
+
 function applyLook() {
-  const c = current();
-  for (const [key, value] of Object.entries(c)) root.style.setProperty('--' + key, value);
-  root.style.setProperty('--glass', alpha(c.surface, 0.55));
-  root.style.setProperty('--edge', dark ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.9)');
-  root.style.setProperty('--glow', '0 0 24px ' + alpha(c.accent, dark ? 0.45 : 0.3) + ', 0 32px 48px -16px ' + alpha(c.accent, 0.55));
+  const look = { light: lookFor('light'), dark: lookFor('dark') };
+  for (const [name, value] of Object.entries(look[dark ? 'dark' : 'light'])) root.style.setProperty(name, value);
+  // Kept for the script in index.html, which runs before the colour file arrives
+  save('quotes-look', JSON.stringify(look));
   root.style.colorScheme = dark ? 'dark' : 'light';
   root.classList.toggle('dark', dark);
   const next = dark ? 'Switch to light mode' : 'Switch to dark mode';
@@ -173,9 +216,20 @@ function buildPicker() {
 }
 
 function openPicker(open) {
-  $('themes').classList.toggle('open', open);
+  const panel = $('themes');
+  const wasOpen = panel.classList.contains('open');
+  panel.classList.toggle('open', open);
   $('backdrop').hidden = !open;
   $('palette').setAttribute('aria-expanded', String(open));
+  if (open) {
+    // Bring the current theme into view and put the keyboard on it
+    const chosen = panel.querySelector('[aria-pressed="true"]');
+    if (!chosen) return;
+    panel.scrollTop = chosen.offsetTop - (panel.clientHeight - chosen.offsetHeight) / 2;
+    chosen.focus({ preventScroll: true });
+  } else if (wasOpen) {
+    $('palette').focus({ preventScroll: true });
+  }
 }
 
 // ---- "Find me here" panel ----
@@ -301,6 +355,7 @@ system.addEventListener('change', (e) => {
   if (themes && !load('quotes-mode')) { dark = e.matches; applyLook(); }
 });
 $('shuffle').addEventListener('click', shuffle);
+$('copy').addEventListener('click', copyQuote);
 $('all').addEventListener('click', () => { showAll = !showAll; render(); });
 $('hero').addEventListener('pointermove', spotlight);
 $('hero').addEventListener('pointerdown', spotlight);

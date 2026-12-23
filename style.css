@@ -4,8 +4,11 @@
   --glass: rgba(255,255,255,.55); --edge: rgba(255,255,255,.9);
   --glow: 0 0 24px rgba(74,54,184,.3), 0 32px 48px -16px rgba(74,54,184,.55);
 }
-@media (prefers-color-scheme: dark) {
-  :root { --background: #12121a; --surface: #1c1c27; --text: #eeedf6; --textMuted: #a3a2b4; --border: #32323f; --accent: #b9a8ff; }
+:root.dark {
+  --background: #12121a; --surface: #1c1c27; --text: #eeedf6; --textMuted: #a3a2b4;
+  --border: #32323f; --accent: #b9a8ff; --flow1: #5b3fd6; --flow2: #127f9e;
+  --glass: rgba(28,28,39,.55); --edge: rgba(255,255,255,.14);
+  --glow: 0 0 24px rgba(185,168,255,.45), 0 32px 48px -16px rgba(185,168,255,.55);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -40,7 +43,9 @@ header { position: relative; z-index: 5; display: flex; justify-content: space-b
 #hero { position: relative; margin-bottom: 24px; padding: 56px 40px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 56px; background: var(--surface); border: 2px solid var(--border); border-radius: 24px; box-shadow: var(--glow); }
 #quote { margin: 0; align-self: stretch; min-height: 1.22em; font-family: Fraunces, Georgia, serif; font-size: clamp(30px, 6vw, 46px); line-height: 1.22; font-weight: 500; overflow-wrap: anywhere; }
 [data-word] { display: inline-block; white-space: pre-wrap; max-width: 100%; }
-#shuffle { height: 40px; padding: 0 14px; border-radius: 35px; border: 1px solid var(--border); background: transparent; color: var(--textMuted); font-size: 14px; }
+.actions { display: flex; gap: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#shuffle, #copy { height: 40px; padding: 0 14px; border-radius: 35px; border: 1px solid var(--border); background: transparent; color: var(--textMuted); font-size: 14px; }
 
 /* Spotlight border: a light that follows the pointer along the card edge */
 .spot { position: absolute; inset: 0; pointer-events: none; color: var(--accent); }
@@ -72,6 +77,8 @@ header { position: relative; z-index: 5; display: flex; justify-content: space-b
 @media (max-width: 640px) {
   body { padding-bottom: 32px; }
   #hero { padding: 40px 24px 24px; }
+  #title { padding: 6px 12px; font-size: 17px; }
+  .controls { gap: 8px; }
   #find { position: relative; display: flex; justify-content: center; margin-top: 32px; }
   #find-button { position: relative; right: auto; bottom: auto; }
   #links { position: absolute; right: auto; left: calc(50% - 100px); bottom: calc(100% + 12px); transform-origin: 50% calc(100% + 32px); }
