@@ -255,23 +255,41 @@ function copyOldWay(text) {
   box.value = text;
   box.style.position = 'fixed';
   box.style.opacity = '0';
+  const back = document.activeElement;
   document.body.append(box);
   box.select();
   const done = document.execCommand('copy');
   box.remove();
-  $('copy').focus({ preventScroll: true });
+  if (back) back.focus({ preventScroll: true });
   return done;
+}
+
+// Puts text on the clipboard and says whether it worked
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (e) {
+    return copyOldWay(text);
+  }
+}
+
+let mailTimer;
+async function copyMail() {
+  const button = $('copy-mail');
+  const address = button.dataset.address;
+  const done = await copyText(address);
+  const label = button.querySelector('span');
+  // If copying is blocked, show the address so it can still be typed
+  label.textContent = done ? 'Copied' : address;
+  $('copied').textContent = done ? 'Gmail address copied' : 'Copy failed. The address is ' + address;
+  clearTimeout(mailTimer);
+  mailTimer = setTimeout(() => { label.textContent = 'Copy Gmail'; $('copied').textContent = ''; }, done ? 1600 : 6000);
 }
 
 async function copyQuote() {
   const text = quotes[featured];
-  let done = false;
-  try {
-    await navigator.clipboard.writeText(text);
-    done = true;
-  } catch (e) {
-    done = copyOldWay(text);
-  }
+  const done = await copyText(text);
   const message = done ? 'Copied' : 'Copy failed';
   $('copy').textContent = $('copied').textContent = message;
   clearTimeout(copyTimer);
@@ -484,6 +502,7 @@ system.addEventListener('change', (e) => {
 });
 $('shuffle').addEventListener('click', shuffle);
 $('copy').addEventListener('click', copyQuote);
+$('copy-mail').addEventListener('click', copyMail);
 $('all').addEventListener('click', () => expand(true));
 $('fewer').addEventListener('click', () => expand(false));
 $('more').addEventListener('click', loadMore);
