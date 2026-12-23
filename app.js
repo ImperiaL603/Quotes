@@ -97,13 +97,18 @@ function makeCard(text) {
 }
 
 function renderList() {
-  const found = showAll ? matches() : picks.map((i) => quotes[i]);
-  const shown = showAll ? found.slice(0, limit) : found;
-  $('list').replaceChildren(...shown.map(makeCard));
-  $('more').hidden = !showAll || found.length <= limit;
-  if (!showAll) return;
   const searching = $('search').value.trim() !== '';
-  $('count').textContent = !found.length ? 'No quotes match'
+  const full = showAll || searching;  // typing searches everything, expanded or not
+  const found = full ? matches() : picks.map((i) => quotes[i]);
+  const shown = full ? found.slice(0, limit) : found;
+  $('list').replaceChildren(...shown.map(makeCard));
+  $('list').classList.toggle('searching', searching);
+  $('tools').classList.toggle('active', full);
+  $('more').hidden = !full || found.length <= limit;
+  $('all').hidden = full || quotes.length <= 7;
+  $('fewer').hidden = !showAll;
+  $('count').textContent = !full ? ''
+    : !found.length ? 'No quotes match'
     : searching ? found.length + ' of ' + quotes.length + ' quotes'
     : shown.length + ' of ' + quotes.length + ' shown';
 }
@@ -113,9 +118,10 @@ function render() {
   renderList();
   $('shuffle').hidden = quotes.length < 2;
   $('copy').hidden = false;
-  $('tools').hidden = !showAll;
-  $('all').hidden = showAll || quotes.length <= 7;
+  $('tools').hidden = quotes.length <= 7;
   $('all').textContent = 'See all ' + quotes.length + ' quotes';
+  $('ending').textContent = quotes.length + ' quotes, and still collecting.';
+  $('ending').hidden = false;
 }
 
 function expand(open) {
@@ -413,7 +419,13 @@ $('copy').addEventListener('click', copyQuote);
 $('all').addEventListener('click', () => expand(true));
 $('fewer').addEventListener('click', () => expand(false));
 $('more').addEventListener('click', loadMore);
-$('search').addEventListener('input', () => { limit = BATCH; renderList(); });
+$('search').addEventListener('input', () => {
+  const was = $('list').classList.contains('searching');
+  limit = BATCH;
+  renderList();
+  // Bring the box to the top so results are not hidden behind a phone keyboard
+  if (!was && $('list').classList.contains('searching')) $('tools').scrollIntoView({ block: 'start' });
+});
 $('hero').addEventListener('pointermove', spotlight);
 $('hero').addEventListener('pointerdown', spotlight);
 
