@@ -470,6 +470,10 @@ $('more').addEventListener('click', loadMore);
 $('hint').addEventListener('click', () => {
   $('list').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
 });
+// The scroll hint has done its job once the visitor starts scrolling
+const fadeHint = () => $('hint').classList.toggle('gone', window.scrollY > 20);
+window.addEventListener('scroll', fadeHint, { passive: true });
+fadeHint();
 $('search').addEventListener('input', () => {
   glide(() => {
     const was = $('list').classList.contains('searching');

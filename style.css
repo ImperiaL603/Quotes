@@ -10,6 +10,14 @@
   --glass: rgba(28,28,39,.55); --edge: rgba(255,255,255,.14);
   --glow: 0 0 24px rgba(185,168,255,.45), 0 32px 48px -16px rgba(185,168,255,.55);
 }
+/* Slim scrollbars in the theme colour, without the arrow buttons */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 40%, transparent); background-clip: padding-box; border: 3px solid transparent; border-radius: 99px; min-height: 48px; }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--accent) 70%, transparent); background-clip: padding-box; }
+/* Keep the bar clear of the rounded corners */
+#themes::-webkit-scrollbar-track { margin: 16px 0; }
+@supports not selector(::-webkit-scrollbar) { html, #themes { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent) 45%, transparent) transparent; } }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
@@ -80,10 +88,11 @@ header { position: relative; z-index: 5; display: flex; justify-content: space-b
 /* While searching or browsing everything, it steps aside so the search box can stick */
 main.full #first { display: contents; }
 main.full #hint { display: none; }
+#hint.gone { opacity: 0; visibility: hidden; }
 /* The quote and search sit in the middle of the first screen */
 main:not(.full) #hero { margin-top: auto; }
 #list { scroll-margin-top: 24px; }
-#hint { align-self: center; margin: auto 0 0; min-height: 40px; border: 0; padding: 8px 16px; font-size: 14px; text-align: center; color: var(--textMuted); border-radius: 22px; background: color-mix(in srgb, var(--surface) 92%, transparent); }
+#hint { transition: opacity .35s ease, visibility .35s; align-self: center; margin: auto 0 0; min-height: 40px; border: 0; padding: 8px 16px; font-size: 14px; text-align: center; color: var(--textMuted); border-radius: 22px; background: color-mix(in srgb, var(--surface) 92%, transparent); }
 .card { transition: opacity .6s ease, filter .6s ease, transform .6s ease; }
 .card.wait { opacity: 0; filter: blur(12px); transform: translateY(16px); }
 
