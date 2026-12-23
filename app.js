@@ -62,6 +62,7 @@ function fill(element, text) {
 
 function renderTop() {
   fill($('quote'), quotes[featured]);
+  $('quote').classList.toggle('long', quotes[featured].length > 80);  // smaller on phones
 }
 
 // A different quote for the top card, avoiding the ones already in the cards

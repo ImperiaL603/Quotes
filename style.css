@@ -36,11 +36,11 @@ header { position: relative; z-index: 5; display: flex; justify-content: space-b
 
 #backdrop { position: fixed; inset: 0; z-index: 1; }
 #themes { position: absolute; top: 56px; right: 0; z-index: 3; width: 336px; max-width: calc(100vw - 48px); max-height: min(420px, 70vh); overflow-y: auto; padding: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
-#themes button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 4px; border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--text); font-size: 11px; line-height: 1.3; }
+#themes button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 4px; border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--text); font-size: 12px; line-height: 1.3; }
 #themes button[aria-pressed="true"] { border-color: var(--accent); }
 #themes .chip { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); }
 
-#hero { position: relative; margin-bottom: 24px; padding: 56px 40px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 56px; background: var(--surface); border: 2px solid var(--border); border-radius: 24px; box-shadow: var(--glow); }
+#hero { position: relative; margin-bottom: 24px; padding: 56px 27px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 56px; background: var(--surface); border: 2px solid var(--border); border-radius: 24px; box-shadow: var(--glow); }
 #quote { margin: 0; align-self: stretch; min-height: 1.22em; font-family: Fraunces, Georgia, serif; font-size: clamp(30px, 6vw, 46px); line-height: 1.22; font-weight: 500; overflow-wrap: anywhere; }
 [data-word] { display: inline-block; white-space: pre-wrap; max-width: 100%; }
 .actions { display: flex; gap: 12px; }
@@ -83,7 +83,8 @@ header { position: relative; z-index: 5; display: flex; justify-content: space-b
 /* Phones: the button sits at the end of the page instead of covering the quotes */
 @media (max-width: 640px) {
   body { padding-bottom: 32px; }
-  #hero { padding: 40px 24px 24px; }
+  #hero { padding: 40px 27px 24px; }
+  #quote.long { font-size: 26px; }
   #title { padding: 6px 12px; font-size: 17px; }
   .controls { gap: 8px; }
   #find { position: relative; display: flex; justify-content: center; margin-top: 32px; }
