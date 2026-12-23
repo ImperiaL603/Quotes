@@ -71,6 +71,15 @@ header { position: relative; z-index: 5; display: flex; justify-content: space-b
 #list.searching { min-height: 75vh; align-content: start; }
 #ending { align-self: center; margin: 0; padding: 8px 16px; font-size: 14px; text-align: center; color: var(--textMuted); border-radius: 22px; background: color-mix(in srgb, var(--surface) 92%, transparent); }
 
+/* The first screen fills the window, so the cards start just below it */
+#first { display: flex; flex-direction: column; gap: 32px; min-height: calc(100vh - 56px); min-height: calc(100svh - 56px); }
+/* While searching or browsing everything, it steps aside so the search box can stick */
+main.full #first { display: contents; }
+main.full #hint { display: none; }
+#hint { align-self: center; margin: auto 0 0; padding: 8px 16px; font-size: 14px; text-align: center; color: var(--textMuted); border-radius: 22px; background: color-mix(in srgb, var(--surface) 92%, transparent); }
+.card { transition: opacity .6s ease, filter .6s ease, transform .6s ease; }
+.card.wait { opacity: 0; filter: blur(12px); transform: translateY(16px); }
+
 /* Panels grow out of their button while sharpening from a blur */
 .pop { visibility: hidden; opacity: 0; filter: blur(12px); transform: scale(.2); transition: opacity .35s ease, filter .35s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility .35s; }
 .pop.open { visibility: visible; opacity: 1; filter: blur(0); transform: scale(1); }

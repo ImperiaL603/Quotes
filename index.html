@@ -36,36 +36,40 @@
   <canvas id="liquid" aria-hidden="true"></canvas>
 
   <main>
-    <header>
-      <h1 id="title">My Quote Collection</h1>
-      <div class="controls">
-        <button id="palette" class="round" aria-label="Choose a theme" title="Choose a theme" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.4.3-2.8 1.8-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg>
-        </button>
-        <div id="backdrop" hidden></div>
-        <div id="themes" class="pop" role="group" aria-label="Themes"></div>
-        <button id="mode" class="round">
-          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-        </button>
-      </div>
-    </header>
+    <div id="first">
+      <header>
+        <h1 id="title">My Quote Collection</h1>
+        <div class="controls">
+          <button id="palette" class="round" aria-label="Choose a theme" title="Choose a theme" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.4.3-2.8 1.8-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg>
+          </button>
+          <div id="backdrop" hidden></div>
+          <div id="themes" class="pop" role="group" aria-label="Themes"></div>
+          <button id="mode" class="round">
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          </button>
+        </div>
+      </header>
 
-    <section id="hero">
-      <div class="spot glow" aria-hidden="true"><div></div></div>
-      <div class="spot" aria-hidden="true"><div></div></div>
-      <blockquote id="quote" data-swap></blockquote>
-      <div class="actions">
-        <button id="shuffle" hidden>Shuffle</button>
-        <button id="copy" hidden>Copy</button>
-        <span id="copied" class="sr-only" role="status"></span>
-      </div>
-    </section>
+      <section id="hero">
+        <div class="spot glow" aria-hidden="true"><div></div></div>
+        <div class="spot" aria-hidden="true"><div></div></div>
+        <blockquote id="quote" data-swap></blockquote>
+        <div class="actions">
+          <button id="shuffle" hidden>Shuffle</button>
+          <button id="copy" hidden>Copy</button>
+          <span id="copied" class="sr-only" role="status"></span>
+        </div>
+      </section>
 
-    <div id="tools" hidden>
-      <input id="search" type="search" placeholder="Search quotes" aria-label="Search quotes" autocomplete="off">
-      <span id="count" role="status"></span>
-      <button id="fewer" hidden>Show fewer</button>
+      <div id="tools" hidden>
+        <input id="search" type="search" placeholder="Search quotes" aria-label="Search quotes" autocomplete="off">
+        <span id="count" role="status"></span>
+        <button id="fewer" hidden>Show fewer</button>
+      </div>
+
+      <p id="hint" hidden>Scroll down to see all</p>
     </div>
 
     <section id="list" aria-label="More quotes"></section>

@@ -103,6 +103,7 @@ function renderList() {
   const shown = full ? found.slice(0, limit) : found;
   $('list').replaceChildren(...shown.map(makeCard));
   $('list').classList.toggle('searching', searching);
+  document.querySelector('main').classList.toggle('full', full);
   $('tools').classList.toggle('active', full);
   $('more').hidden = !full || found.length <= limit;
   $('all').hidden = full || quotes.length <= 7;
@@ -122,6 +123,7 @@ function render() {
   $('all').textContent = 'See all ' + quotes.length + ' quotes';
   $('ending').textContent = quotes.length + ' quotes, and still collecting.';
   $('ending').hidden = false;
+  $('hint').hidden = quotes.length < 2;
 }
 
 function expand(open) {
@@ -146,6 +148,25 @@ function loadMore() {
   // Keyboard users carry on from the first new card
   const card = $('list').children[first];
   if (card) { card.tabIndex = -1; card.focus({ preventScroll: true }); }
+}
+
+// ---- Cards appear as you scroll to them ----
+function revealOnScroll() {
+  if (still.matches || !window.IntersectionObserver) return;
+  const cards = [...$('list').children];
+  cards.forEach((card) => card.classList.add('wait'));
+  const watch = () => {
+    const seen = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e) => {
+        e.target.classList.remove('wait');
+        seen.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
+    cards.forEach((card) => seen.observe(card));
+  };
+  // Nothing appears until the visitor has actually scrolled
+  if (window.scrollY > 0) watch();
+  else window.addEventListener('scroll', watch, { once: true, passive: true });
 }
 
 // ---- Word blur ----
@@ -424,7 +445,10 @@ $('search').addEventListener('input', () => {
   limit = BATCH;
   renderList();
   // Bring the box to the top so results are not hidden behind a phone keyboard
-  if (!was && $('list').classList.contains('searching')) $('tools').scrollIntoView({ block: 'start' });
+  const now = $('list').classList.contains('searching');
+  if (!was && now) $('tools').scrollIntoView({ block: 'start' });
+  // Clearing the box goes back to the first screen
+  if (was && !now && !showAll) window.scrollTo(0, 0);
 });
 $('hero').addEventListener('pointermove', spotlight);
 $('hero').addEventListener('pointerdown', spotlight);
@@ -464,5 +488,6 @@ get('index.md').then((r) => r.text()).then((markdown) => {
   featured = order[0];
   picks = order.slice(1, 7);
   render();
+  revealOnScroll();
   if (!still.matches) animateWords(true).catch(() => {});
 }).catch((error) => { console.error(error); $('quote').textContent = 'The quotes could not be loaded.'; });
