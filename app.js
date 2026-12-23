@@ -13,6 +13,8 @@ let order = [];    // shuffled positions: the first is the top quote at load
 let featured = 0;  // quote shown in the top card
 let picks = [];    // quotes shown in the six cards
 let showAll = false;
+const BATCH = 24;  // cards added by each "Load more"
+let limit = BATCH;
 let busy = false;
 let liquid = null;
 let theme = load('quotes-theme') || 'default';
@@ -70,22 +72,73 @@ function nextTop() {
   return pool.length ? pool[0] : featured;
 }
 
+// Ignores capitals, accents and curly apostrophes, so typing is forgiving
+const plain = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'");
+
+// Quotes that contain every word typed into the search box
+function matches() {
+  const words = plain($('search').value).split(/\s+/).filter(Boolean);
+  if (!words.length) return quotes;
+  return quotes.filter((text) => {
+    const haystack = plain(text);
+    return words.every((word) => haystack.includes(word));
+  });
+}
+
+function makeCard(text) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  const inner = document.createElement('div');
+  inner.dataset.swap = '';
+  fill(inner, text);
+  card.append(inner);
+  return card;
+}
+
+function renderList() {
+  const found = showAll ? matches() : picks.map((i) => quotes[i]);
+  const shown = showAll ? found.slice(0, limit) : found;
+  $('list').replaceChildren(...shown.map(makeCard));
+  $('more').hidden = !showAll || found.length <= limit;
+  if (!showAll) return;
+  const searching = $('search').value.trim() !== '';
+  $('count').textContent = !found.length ? 'No quotes match'
+    : searching ? found.length + ' of ' + quotes.length + ' quotes'
+    : shown.length + ' of ' + quotes.length + ' shown';
+}
+
 function render() {
   renderTop();
-  const shown = showAll ? quotes : picks.map((i) => quotes[i]);
-  $('list').replaceChildren(...shown.map((text) => {
-    const card = document.createElement('div');
-    card.className = 'card';
-    const inner = document.createElement('div');
-    inner.dataset.swap = '';
-    fill(inner, text);
-    card.append(inner);
-    return card;
-  }));
+  renderList();
   $('shuffle').hidden = quotes.length < 2;
   $('copy').hidden = false;
-  $('all').hidden = quotes.length <= 7;
-  $('all').textContent = showAll ? 'Show fewer' : 'See all quotes';
+  $('tools').hidden = !showAll;
+  $('all').hidden = showAll || quotes.length <= 7;
+  $('all').textContent = 'See all ' + quotes.length + ' quotes';
+}
+
+function expand(open) {
+  showAll = open;
+  limit = BATCH;
+  $('search').value = '';
+  render();
+  if (open) {
+    $('tools').scrollIntoView({ block: 'start' });
+    // Phones would pop up the keyboard if the search box took focus
+    $(matchMedia('(pointer: fine)').matches ? 'search' : 'fewer').focus({ preventScroll: true });
+  } else {
+    $('all').scrollIntoView({ block: 'end' });
+    $('all').focus({ preventScroll: true });
+  }
+}
+
+function loadMore() {
+  const first = limit;
+  limit += BATCH;
+  renderList();
+  // Keyboard users carry on from the first new card
+  const card = $('list').children[first];
+  if (card) { card.tabIndex = -1; card.focus({ preventScroll: true }); }
 }
 
 // ---- Word blur ----
@@ -356,7 +409,10 @@ system.addEventListener('change', (e) => {
 });
 $('shuffle').addEventListener('click', shuffle);
 $('copy').addEventListener('click', copyQuote);
-$('all').addEventListener('click', () => { showAll = !showAll; render(); });
+$('all').addEventListener('click', () => expand(true));
+$('fewer').addEventListener('click', () => expand(false));
+$('more').addEventListener('click', loadMore);
+$('search').addEventListener('input', () => { limit = BATCH; renderList(); });
 $('hero').addEventListener('pointermove', spotlight);
 $('hero').addEventListener('pointerdown', spotlight);
 
