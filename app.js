@@ -440,6 +440,9 @@ $('copy').addEventListener('click', copyQuote);
 $('all').addEventListener('click', () => expand(true));
 $('fewer').addEventListener('click', () => expand(false));
 $('more').addEventListener('click', loadMore);
+$('hint').addEventListener('click', () => {
+  $('list').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
+});
 $('search').addEventListener('input', () => {
   const was = $('list').classList.contains('searching');
   limit = BATCH;
