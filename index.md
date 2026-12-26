@@ -57,8 +57,6 @@
 
 >- We stress too much for a life that can end at anytime, Make sure to live.
 
->- Be kind, its everyone's first time living.
-
 >- One often meets his destiny on the road he takes to avoid it.
 
 >- If you only do what you can do, you will never be more than you are now.
@@ -349,5 +347,3 @@
 >- Just because I carry it well doesn't mean it's not heavy.
 
 >- If you can't be happy with a coffee, you won't be happy with a yacht.
-
->- 
